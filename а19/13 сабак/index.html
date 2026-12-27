@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameZone</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>GameZone</h1>
+
+        <nav>
+            <a href="#">Главная</a>
+            <a href="#games">Игры</a>
+            <a href="#about">О нас</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <h2>Мир игр начинается здесь!</h2>
+            <p>Открывай новые игры и находи любимые приключения.</p>
+            <a href="#games" class="btn">Смотреть игры</a>
+        </section>
+
+        <section id="games" class="games">
+
+            <h2>Популярные игры</h2>
+
+            <div class="cards">
+
+                <div class="card">
+    <img src="images/minecraft.jpg" alt="Minecraft">
+
+    <h3>Minecraft</h3>
+
+    <p>Строй, исследуй и создавай свой мир.</p>
+
+    <a href="minecraft.html" class="btn">Подробнее</a>
+</div>
+
+                <div class="card">
+                    <h3>Roblox</h3>
+                    <p>Играй в тысячи разных приключений.</p>
+                  <a href="roblox.html" class="btn">Подробнее</a>
+                </div>
+
+                <div class="card">
+                    <h3>GTA V</h3>
+                    <p>Исследуй большой открытый мир.</p>
+                   <a href="gta.html" class="btn">Подробнее</a>
+                </div>
+
+                <div class="card">
+                    <h3>Fortnite</h3>
+                    <p>Открой мир динамичных соревнований.</p>
+                  <a href="fortnite.html" class="btn">Подробнее</a>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <h2>О GameZone</h2>
+            <p>GameZone — сайт для настоящих любителей игр!</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 GameZone. Все права защищены.</p>
+    </footer>
+
+</body>
+</html>
+
+<script>
+    const buttons = document.querySelectorAll(".card button");
+
+    buttons.forEach(button => {
+        button.addEventListener("click", function() {
+            alert("Ты нажал кнопку!");
+        });
+    });
+</script>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Minecraft</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>GameZone</h1>
+        <a href="index.html">На главную</a>
+    </header>
+
+    <main class="about">
+        <h2>Minecraft</h2>
+
+        <p>
+            Minecraft — игра, в которой можно
+            строить, исследовать и создавать
+            собственный мир.
+        </p>
+
+        <a href="index.html" class="btn">
+            Вернуться назад
+        </a>
+    </main>
+
+</body>
+</html>

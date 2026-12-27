@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameZone — Профиль</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #100d1c;
+    color: white;
+    min-height: 100vh;
+    transition: 0.3s;
+}
+
+body.light {
+    background: #f1edff;
+    color: #21183a;
+}
+
+header {
+    background: #1c1530;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.light header {
+    background: #ded4ff;
+}
+
+.logo {
+    color: #b76cff;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: inherit;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #b76cff;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    padding: 11px 17px;
+    background: #9333ea;
+    color: white;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #a855f7;
+}
+
+.container {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #b76cff;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #211a35;
+    border: 1px solid #49336b;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 0 18px #0004;
+}
+
+.light .card {
+    background: white;
+    border-color: #d4c1ff;
+}
+
+.card h2 {
+    margin-bottom: 18px;
+    color: #bd83ff;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0 16px;
+    border-radius: 9px;
+    border: 1px solid #8053b5;
+    background: #130f20;
+    color: white;
+}
+
+.light input, .light select {
+    background: #f6f1ff;
+    color: #21183a;
+}
+
+.coins {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: #ffd34e;
+    padding: 15px;
+}
+
+.achievement {
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 12px;
+    background: #302448;
+    border: 1px solid #594078;
+}
+
+.light .achievement {
+    background: #f1eaff;
+    border-color: #d4c1ff;
+}
+
+.achievement.locked {
+    opacity: 0.5;
+}
+
+.achievement strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.status {
+    color: #b76cff;
+    font-weight: bold;
+}
+
+#profileInfo {
+    line-height: 2;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎮 GameZone</div>
+
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="index.html#games">Игры</a>
+        <a href="rating.html">Рейтинг</a>
+        <a href="profile.html">Профиль</a>
+    </nav>
+
+    <button onclick="toggleTheme()">🌙 Тема</button>
+</header>
+
+<main class="container">
+
+    <h1>👤 Мой игровой профиль</h1>
+
+    <section class="card">
+        <h2>🪙 Мои монеты</h2>
+        <div class="coins">🪙 <span id="coinCount">0</span></div>
+        <p style="text-align:center">Зарабатывай монеты, открывая достижения!</p>
+    </section>
+
+    <section class="card">
+        <h2>✏️ Настройки профиля</h2>
+
+        <label for="playerName">Твоё имя:</label>
+        <input id="playerName" placeholder="Введи имя">
+
+        <label for="favoriteGame">Любимая игра:</label>
+        <select id="favoriteGame">
+            <option>Minecraft</option>
+            <option>Roblox</option>
+            <option>GTA 5</option>
+            <option>Fortnite</option>
+        </select>
+
+        <label for="playerStatus">Твой статус:</label>
+        <select id="playerStatus">
+            <option>Новичок</option>
+            <option>Игрок</option>
+            <option>Профи</option>
+            <option>Легенда</option>
+        </select>
+
+        <button onclick="saveProfile()">💾 Сохранить профиль</button>
+    </section>
+
+    <section class="card">
+        <h2>🎮 Моя карточка игрока</h2>
+        <div id="profileInfo">Пока профиль не заполнен.</div>
+    </section>
+
+    <section class="card">
+        <h2>🏆 Мои достижения</h2>
+
+        <div id="achievements"></div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 GameZone — Твой игровой мир 🎮
+</footer>
+
+<script>
+const achievementsList = [
+    {
+        id: "profile",
+        name: "Первый профиль",
+        description: "Заполни и сохрани свой профиль.",
+        reward: 20
+    },
+    {
+        id: "firstRating",
+        name: "Первая оценка",
+        description: "Поставь оценку любой игре на главной.",
+        reward: 10
+    },
+    {
+        id: "allGames",
+        name: "Исследователь",
+        description: "Посети страницы всех четырёх игр.",
+        reward: 20
+    }
+];
+
+function getData(key, fallback) {
+    try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : JSON.parse(value);
+    } catch {
+        return fallback;
+    }
+}
+
+function getCoins() {
+    return getData("gamezone-coins", 0);
+}
+
+function getUnlocked() {
+    return getData("gamezone-achievements", []);
+}
+
+function unlockAchievement(id) {
+    const achievement = achievementsList.find(a => a.id === id);
+
+    if (!achievement) return;
+
+    const unlocked = getUnlocked();
+
+    if (unlocked.includes(id)) return;
+
+    unlocked.push(id);
+
+    localStorage.setItem(
+        "gamezone-achievements",
+        JSON.stringify(unlocked)
+    );
+
+    localStorage.setItem(
+        "gamezone-coins",
+        JSON.stringify(getCoins() + achievement.reward)
+    );
+
+    renderProfile();
+}
+
+function saveProfile() {
+    const name = document.getElementById("playerName").value.trim();
+    const game = document.getElementById("favoriteGame").value;
+    const status = document.getElementById("playerStatus").value;
+
+    if (!name) {
+        alert("Сначала введи своё имя!");
+        return;
+    }
+
+    const profile = { name, game, status };
+
+    localStorage.setItem(
+        "gamezone-profile",
+        JSON.stringify(profile)
+    );
+
+    unlockAchievement("profile");
+    renderProfile();
+
+    alert("Профиль сохранён!");
+}
+
+function renderProfile() {
+    const profile = getData("gamezone-profile", null);
+
+    document.getElementById("coinCount").textContent = getCoins();
+
+    if (profile) {
+        document.getElementById("playerName").value = profile.name;
+        document.getElementById("favoriteGame").value = profile.game;
+        document.getElementById("playerStatus").value = profile.status;
+
+        document.getElementById("profileInfo").innerHTML = `
+            <p>👤 Имя: ${escapeHTML(profile.name)}</p>
+            <p>🎮 Любимая игра: ${escapeHTML(profile.game)}</p>
+            <p>⭐ Статус: <span class="status">${escapeHTML(profile.status)}</span></p>
+        `;
+    }
+
+    const unlocked = getUnlocked();
+
+    document.getElementById("achievements").innerHTML =
+        achievementsList.map(a => {
+            const done = unlocked.includes(a.id);
+
+            return `
+                <div class="achievement ${done ? "" : "locked"}">
+                    <strong>${done ? "🏆" : "🔒"} ${a.name}</strong>
+                    <p>${a.description}</p>
+                    <p>${done ? "Получено!" : "Награда: " + a.reward + " монет"}</p>
+                </div>
+            `;
+        }).join("");
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function toggleTheme() {
+    document.body.classList.toggle("light");
+
+    localStorage.setItem(
+        "gamezone-theme",
+        document.body.classList.contains("light") ? "light" : "dark"
+    );
+}
+
+if (localStorage.getItem("gamezone-theme") === "light") {
+    document.body.classList.add("light");
+}
+
+renderProfile();
+</script>
+
+</body>
+</html>

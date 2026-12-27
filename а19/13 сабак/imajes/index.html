@@ -1,0 +1,407 @@
+
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameZone — Игровой портал</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #10101c;
+    --card: #1c1c30;
+    --text: white;
+    --accent: #00eaff;
+    --muted: #aaa;
+}
+
+body.light {
+    --bg: #edf1f8;
+    --card: white;
+    --text: #171729;
+    --accent: #007ca8;
+    --muted: #555;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: .25s;
+}
+
+header {
+    background: var(--card);
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid #4444;
+}
+
+.logo {
+    color: var(--accent);
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+}
+
+nav a, nav button {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    background: var(--accent);
+    color: #10101c;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 85px 20px;
+    background: linear-gradient(135deg, #171738, #123d50);
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 60px);
+    color: #00eaff;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    color: #ddd;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.hero button {
+    margin-top: 25px;
+    padding: 14px 25px;
+}
+
+.container {
+    max-width: 1150px;
+    padding: 40px 20px;
+    margin: auto;
+}
+
+h2 {
+    color: var(--accent);
+    margin-bottom: 22px;
+}
+
+.search {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 25px;
+    border-radius: 9px;
+    border: 1px solid #555;
+    background: var(--card);
+    color: var(--text);
+    font-size: 16px;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.game {
+    background: var(--card);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #4444;
+    transition: .2s;
+}
+
+.game:hover {
+    transform: translateY(-5px);
+}
+
+.game img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+}
+
+.game-content {
+    padding: 17px;
+}
+
+.game h3 {
+    margin-bottom: 10px;
+}
+
+.game p {
+    color: var(--muted);
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.game a {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--accent);
+    color: #10101c;
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.section-card {
+    background: var(--card);
+    padding: 22px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid #4444;
+}
+
+.section-card a {
+    color: var(--accent);
+    text-decoration: none;
+    display: block;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.section-card span {
+    font-size: 35px;
+}
+
+footer {
+    background: var(--card);
+    color: var(--muted);
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+@media(max-width: 650px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 55px 15px;
+    }
+
+    .container {
+        padding: 30px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎮 GameZone</div>
+
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="#games">Игры</a>
+        <a href="rating.html">Рейтинг</a>
+        <a href="leaderboard.html">Лидеры</a>
+        <a href="achievements.html">Достижения</a>
+        <a href="news.html">Новости</a>
+        <a href="profile.html">Профиль</a>
+        <a href="shop.html">Магазин</a>
+        <a href="quests.html">Задания</a>
+        <a href="about.html">О нас</a>
+        <a href="login.html" id="loginLink">Войти</a>
+        <button onclick="toggleTheme()">🌙 Тема</button>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Добро пожаловать в GameZone!</h1>
+    <p>Твой игровой мир начинается здесь.</p>
+    <p>Играй, выполняй задания, собирай достижения и развивайся!</p>
+    <button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
+        Выбрать игру 🎮
+    </button>
+</section>
+
+<main class="container">
+
+    <section>
+        <h2 id="games">🔥 Популярные игры</h2>
+
+        <input
+            class="search"
+            id="search"
+            type="text"
+            placeholder="🔎 Найти игру..."
+            oninput="searchGames()"
+        >
+
+        <div class="games" id="gamesList">
+
+            <article class="game" data-name="minecraft">
+                <img src="images/minecraft.jpg" alt="Minecraft">
+                <div class="game-content">
+                    <h3>⛏️ Minecraft</h3>
+                    <p>Исследуй мир, строй и выживай.</p>
+                    <a href="minecraft.html">Открыть</a>
+                </div>
+            </article>
+
+            <article class="game" data-name="roblox">
+                <img src="images/roblox.jpg" alt="Roblox">
+                <div class="game-content">
+                    <h3>🎲 Roblox</h3>
+                    <p>Открывай разнообразные игровые миры.</p>
+                    <a href="roblox.html">Открыть</a>
+                </div>
+            </article>
+
+            <article class="game" data-name="gta">
+                <img src="images/gta.jpg" alt="GTA">
+                <div class="game-content">
+                    <h3>🚗 GTA</h3>
+                    <p>Исследуй большой виртуальный город.</p>
+                    <a href="gta.html">Открыть</a>
+                </div>
+            </article>
+
+            <article class="game" data-name="fortnite">
+                <img src="images/fortnite.jpg" alt="Fortnite">
+                <div class="game-content">
+                    <h3>🎯 Fortnite</h3>
+                    <p>Соревнуйся и проверяй свои навыки.</p>
+                    <a href="fortnite.html">Открыть</a>
+                </div>
+            </article>
+
+        </div>
+
+        <p id="noResults" style="display:none; margin-top:20px;">
+            Игры не найдены.
+        </p>
+    </section>
+
+    <section style="margin-top:50px;">
+        <h2>🌟 Разделы GameZone</h2>
+
+        <div class="sections">
+            <div class="section-card">
+                <span>👤</span>
+                <a href="profile.html">Мой профиль</a>
+            </div>
+
+            <div class="section-card">
+                <span>🛒</span>
+                <a href="shop.html">Магазин</a>
+            </div>
+
+            <div class="section-card">
+                <span>📜</span>
+                <a href="quests.html">Задания</a>
+            </div>
+
+            <div class="section-card">
+                <span>🏆</span>
+                <a href="achievements.html">Достижения</a>
+            </div>
+
+            <div class="section-card">
+                <span>🥇</span>
+                <a href="leaderboard.html">Лидеры</a>
+            </div>
+
+            <div class="section-card">
+                <span>⭐</span>
+                <a href="rating.html">Рейтинг игр</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 GameZone</p>
+    <p style="margin-top:8px;">Играй, развивайся и побеждай! 🎮</p>
+    <p style="margin-top:8px;"><a href="about.html" style="color:var(--accent)">О нас</a></p>
+</footer>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("light");
+
+    localStorage.setItem(
+        "gamezone-theme",
+        document.body.classList.contains("light") ? "light" : "dark"
+    );
+}
+
+if (localStorage.getItem("gamezone-theme") === "light") {
+    document.body.classList.add("light");
+}
+
+function searchGames() {
+    const query = document.getElementById("search").value.toLowerCase();
+    const games = document.querySelectorAll(".game");
+    let visible = 0;
+
+    games.forEach(game => {
+        const name = game.dataset.name;
+        const show = name.includes(query);
+
+        game.style.display = show ? "" : "none";
+
+        if (show) visible++;
+    });
+
+    document.getElementById("noResults").style.display =
+        visible === 0 ? "block" : "none";
+}
+
+const currentUser = localStorage.getItem("gamezone-demo-current");
+const loginLink = document.getElementById("loginLink");
+
+if (currentUser) {
+    loginLink.textContent = "👤 " + currentUser;
+    loginLink.href = "profile.html";
+}
+</script>
+
+</body>
+</html>
+```

@@ -1,0 +1,498 @@
+
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль — GameZone</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #10101c;
+            color: white;
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            color: #00eaff;
+            margin-bottom: 10px;
+        }
+
+        a {
+            color: #00eaff;
+            text-decoration: none;
+        }
+
+        .card {
+            background: #1c1c30;
+            border: 1px solid #343451;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            font-size: 75px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #00eaff;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 8px 0;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background: #10101c;
+            color: white;
+            font-size: 16px;
+        }
+
+        button {
+            background: #00c8ff;
+            color: #10101c;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #00f0ff;
+        }
+
+        .avatar-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .avatar-option {
+            font-size: 32px;
+            background: #292943;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            width: 65px;
+            height: 65px;
+            cursor: pointer;
+        }
+
+        .avatar-option.selected {
+            border-color: #00eaff;
+            background: #16404b;
+        }
+
+        .progress {
+            background: #35354b;
+            height: 18px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #00c8ff, #8a4dff);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        .reward {
+            background: #292943;
+            padding: 13px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .inventory-item {
+            display: inline-block;
+            background: #292943;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 5px;
+            font-size: 25px;
+        }
+
+        .muted {
+            color: #aaa;
+            margin-top: 8px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .stat {
+            background: #292943;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat strong {
+            display: block;
+            color: #00eaff;
+            font-size: 24px;
+            margin-top: 5px;
+        }
+
+        .achievement {
+            background: #292943;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 8px 0;
+        }
+
+        @media (max-width: 500px) {
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>🎮 GameZone — Профиль</h1>
+        <a href="index.html">← Вернуться на главную</a>
+    </header>
+
+    <section class="card center">
+        <div class="avatar" id="mainAvatar">🎮</div>
+        <h2 id="profileName">Игрок</h2>
+        <p id="profileStatus" class="muted">Новичок GameZone</p>
+
+        <div class="stats">
+            <div class="stat">
+                Монеты
+                <strong id="coins">0</strong>
+            </div>
+            <div class="stat">
+                Уровень
+                <strong id="level">1</strong>
+            </div>
+            <div class="stat">
+                Достижения
+                <strong id="achievementCount">0</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>✏️ Настройки профиля</h2>
+
+        <label for="nameInput">Имя игрока</label>
+        <input id="nameInput" type="text" maxlength="20" placeholder="Твоё имя">
+
+        <label for="statusInput">Статус</label>
+        <input id="statusInput" type="text" maxlength="50" placeholder="Твой статус">
+
+        <button onclick="saveProfile()">Сохранить профиль</button>
+        <p class="muted" id="saveMessage"></p>
+    </section>
+
+    <section class="card">
+        <h2>🎭 Мои аватары</h2>
+        <p class="muted">Здесь отображаются стандартный и купленные в магазине аватары.</p>
+        <div class="avatar-list" id="avatarList"></div>
+    </section>
+
+    <section class="card">
+        <h2>⭐ Уровень и опыт</h2>
+        <p>Текущий уровень: <strong id="levelText">1</strong></p>
+        <p>Опыт: <strong id="xpText">0</strong> XP</p>
+
+        <div class="progress">
+            <div class="progress-fill" id="xpBar"></div>
+        </div>
+
+        <p class="muted" id="xpInfo"></p>
+
+        <div class="reward">
+            🥉 Уровень 1 — Новичок
+        </div>
+        <div class="reward">
+            🥈 Уровень 2 — Опытный игрок
+        </div>
+        <div class="reward">
+            🥇 Уровень 3 — Профи
+        </div>
+        <div class="reward">
+            💎 Уровень 4 — Мастер игр
+        </div>
+        <div class="reward">
+            👑 Уровень 5 — Легенда GameZone
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>🏆 Мои достижения</h2>
+        <div id="achievementsList"></div>
+    </section>
+
+    <section class="card">
+        <h2>🎒 Мой инвентарь</h2>
+        <div id="inventory"></div>
+    </section>
+
+    <section class="card center">
+        <a href="shop.html">🛒 Перейти в магазин</a>
+        <br><br>
+        <a href="quests.html">📜 Перейти к заданиям</a>
+    </section>
+
+</div>
+
+<script>
+    const avatarCatalog = {
+        basic: "🎮",
+        ninja: "🥷",
+        robot: "🤖",
+        dragon: "🐉",
+        crown: "👑",
+        fox: "🦊",
+        alien: "👽",
+        unicorn: "🦄",
+        ghost: "👻"
+    };
+
+    const achievementsCatalog = {
+        profile: {
+            name: "Первый профиль",
+            description: "Ты настроил свой профиль!",
+            reward: 20
+        },
+        firstRating: {
+            name: "Первая оценка",
+            description: "Ты оценил свою первую игру!",
+            reward: 10
+        },
+        allGames: {
+            name: "Исследователь",
+            description: "Ты посетил все игры!",
+            reward: 20
+        }
+    };
+
+    let profile = JSON.parse(
+        localStorage.getItem("gamezone-profile") || "{}"
+    );
+
+    let currentUser = localStorage.getItem("gamezone-demo-current");
+
+    let coins = Number(
+        localStorage.getItem("gamezone-coins") || 0
+    );
+
+    let achievements = JSON.parse(
+        localStorage.getItem("gamezone-achievements") || "[]"
+    );
+
+    let ownedAvatars = JSON.parse(
+        localStorage.getItem("gamezone-owned-avatars") || '["🎮"]'
+    );
+
+    let shopItems = JSON.parse(
+        localStorage.getItem("gamezone-shop-items") || "[]"
+    );
+
+    function saveData() {
+        localStorage.setItem("gamezone-profile", JSON.stringify(profile));
+        localStorage.setItem("gamezone-coins", coins);
+        localStorage.setItem("gamezone-achievements", JSON.stringify(achievements));
+    }
+
+    function updateProfile() {
+        document.getElementById("profileName").textContent =
+            profile.name || currentUser || "Игрок";
+
+        document.getElementById("profileStatus").textContent =
+            profile.status || "Новичок GameZone";
+
+        document.getElementById("mainAvatar").textContent =
+            profile.avatar || "🎮";
+
+        document.getElementById("coins").textContent = coins;
+        document.getElementById("nameInput").value = profile.name || currentUser || "";
+        document.getElementById("statusInput").value = profile.status || "";
+
+        document.getElementById("achievementCount").textContent =
+            achievements.length;
+    }
+
+    function renderAvatars() {
+        const avatarList = document.getElementById("avatarList");
+        avatarList.innerHTML = "";
+
+        const availableAvatars = ["🎮"];
+
+        ownedAvatars.forEach(id => {
+            if (avatarCatalog[id] && !availableAvatars.includes(avatarCatalog[id])) {
+                availableAvatars.push(avatarCatalog[id]);
+            }
+        });
+
+        availableAvatars.forEach(avatar => {
+            const button = document.createElement("button");
+            button.className = "avatar-option";
+
+            if ((profile.avatar || "🎮") === avatar) {
+                button.classList.add("selected");
+            }
+
+            button.textContent = avatar;
+            button.title = "Выбрать аватар";
+
+            button.onclick = function () {
+                profile.avatar = avatar;
+                saveData();
+                updateProfile();
+                renderAvatars();
+            };
+
+            avatarList.appendChild(button);
+        });
+    }
+
+    function saveProfile() {
+        const name = document.getElementById("nameInput").value.trim();
+        const status = document.getElementById("statusInput").value.trim();
+
+        if (!name) {
+            alert("Введи имя игрока!");
+            return;
+        }
+
+        profile.name = name;
+        profile.status = status || "Игрок GameZone";
+
+        if (!achievements.includes("profile")) {
+            achievements.push("profile");
+            coins += 20;
+            document.getElementById("saveMessage").textContent =
+                "🎉 Достижение получено! +20 монет";
+        } else {
+            document.getElementById("saveMessage").textContent =
+                "Профиль успешно сохранён!";
+        }
+
+        saveData();
+        updateProfile();
+        renderAchievements();
+    }
+
+    function renderLevel() {
+        const xp = achievements.length * 100;
+
+        let level = Math.floor(xp / 100) + 1;
+        level = Math.min(level, 5);
+
+        const progress = level === 5 ? 100 : xp % 100;
+
+        document.getElementById("level").textContent = level;
+        document.getElementById("levelText").textContent = level;
+        document.getElementById("xpText").textContent = xp;
+
+        document.getElementById("xpBar").style.width = progress + "%";
+
+        document.getElementById("xpInfo").textContent =
+            level === 5
+                ? "Максимальный уровень достигнут!"
+                : "До следующего уровня: " + (100 - progress) + " XP";
+    }
+
+    function renderAchievements() {
+        const list = document.getElementById("achievementsList");
+        list.innerHTML = "";
+
+        if (achievements.length === 0) {
+            list.innerHTML = "<p class='muted'>Пока нет достижений. Выполняй задания и играй!</p>";
+            return;
+        }
+
+        achievements.forEach(id => {
+            const item = achievementsCatalog[id];
+
+            if (!item) return;
+
+            const div = document.createElement("div");
+            div.className = "achievement";
+
+            div.innerHTML =
+                "🏆 <strong>" + item.name + "</strong><br>" +
+                "<span class='muted'>" + item.description + "</span>";
+
+            list.appendChild(div);
+        });
+    }
+
+    function renderInventory() {
+        const inventory = document.getElementById("inventory");
+        inventory.innerHTML = "";
+
+        if (shopItems.length === 0) {
+            inventory.innerHTML =
+                "<p class='muted'>Инвентарь пока пуст. Загляни в магазин!</p>";
+            return;
+        }
+
+        const itemNames = {
+            space: "🚀",
+            fire: "🔥",
+            diamond: "💎",
+            crown: "👑"
+        };
+
+        shopItems.forEach(id => {
+            const span = document.createElement("span");
+            span.className = "inventory-item";
+            span.textContent = itemNames[id] || "🎁";
+            inventory.appendChild(span);
+        });
+    }
+
+    updateProfile();
+    renderAvatars();
+    renderLevel();
+    renderAchievements();
+    renderInventory();
+</script>
+
+</body>
+</html>
+```

@@ -1,0 +1,185 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — GameZone</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-box {
+            max-width: 400px;
+            margin: 60px auto;
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(30, 30, 50, 0.9);
+            text-align: center;
+        }
+
+        .login-box input {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #777;
+        }
+
+        .login-box button {
+            padding: 12px 20px;
+            margin: 8px;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+
+        #message {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🎮 GameZone</h1>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="profile.html">Профиль</a>
+    </nav>
+</header>
+
+<main>
+    <section class="login-box">
+        <h2>🔐 Вход в GameZone</h2>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Имя игрока"
+            maxlength="20"
+            autocomplete="username"
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Пароль"
+            autocomplete="current-password"
+        >
+
+        <button id="loginButton">Войти</button>
+        <button id="registerButton">Регистрация</button>
+
+        <p id="message"></p>
+    </section>
+</main>
+
+<script>
+    const usernameInput = document.getElementById("username");
+    const passwordInput = document.getElementById("password");
+    const message = document.getElementById("message");
+
+    function getAccounts() {
+        return JSON.parse(
+            localStorage.getItem("gamezone-demo-accounts") || "[]"
+        );
+    }
+
+    function showMessage(text, success = false) {
+        message.textContent = text;
+        message.style.color = success ? "#42e68a" : "#ff7777";
+    }
+
+    function login() {
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!username || !password) {
+            showMessage("Заполни имя и пароль!");
+            return;
+        }
+
+        const accounts = getAccounts();
+
+        const account = accounts.find(function (item) {
+            return item.username === username &&
+                   item.password === password;
+        });
+
+        if (!account) {
+            showMessage("Неверное имя или пароль!");
+            return;
+        }
+
+        localStorage.setItem("gamezone-demo-current", account.username);
+
+        showMessage("Вход выполнен! Переходим...", true);
+
+        setTimeout(function () {
+            location.href = "index.html";
+        }, 700);
+    }
+
+    function register() {
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value;
+
+        if (username.length < 3) {
+            showMessage("Имя должно содержать минимум 3 символа!");
+            return;
+        }
+
+        if (username.length > 20) {
+            showMessage("Имя должно быть не длиннее 20 символов!");
+            return;
+        }
+
+        if (password.length < 4) {
+            showMessage("Для учебной демонстрации введи пароль минимум из 4 символов.");
+            return;
+        }
+
+        const accounts = getAccounts();
+
+        const exists = accounts.some(function (item) {
+            return item.username.toLowerCase() === username.toLowerCase();
+        });
+
+        if (exists) {
+            showMessage("Такое имя уже занято!");
+            return;
+        }
+
+        accounts.push({
+            username: username,
+            password: password
+        });
+
+        localStorage.setItem(
+            "gamezone-demo-accounts",
+            JSON.stringify(accounts)
+        );
+
+        localStorage.setItem("gamezone-demo-current", username);
+
+        showMessage("Аккаунт создан! Добро пожаловать!", true);
+
+        setTimeout(function () {
+            location.href = "index.html";
+        }, 700);
+    }
+
+    document.getElementById("loginButton").addEventListener("click", login);
+    document.getElementById("registerButton").addEventListener("click", register);
+
+    // Вход по клавише Enter
+    passwordInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            login();
+        }
+    });
+</script>
+
+</body>
+</html>
+```

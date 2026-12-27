@@ -1,0 +1,239 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Новости — GameZone</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #090917, #21113d);
+    color: white;
+    min-height: 100vh;
+    padding: 25px 15px;
+}
+
+header {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 45px;
+}
+
+header h1 {
+    color: #c084fc;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #c084fc;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.title h2 {
+    font-size: 38px;
+    color: #c084fc;
+    margin-bottom: 10px;
+}
+
+.title p {
+    color: #aaa;
+}
+
+.news-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.news-card {
+    background: #ffffff0d;
+    border: 1px solid #ffffff20;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.news-card:hover {
+    transform: translateY(-6px);
+    border-color: #a855f7;
+}
+
+.news-image {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 75px;
+    background: linear-gradient(135deg, #5424a0, #171033);
+}
+
+.news-content {
+    padding: 22px;
+}
+
+.news-content h3 {
+    color: #d8b4fe;
+    margin-bottom: 12px;
+}
+
+.news-content p {
+    color: #bbb;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.news-tag {
+    display: inline-block;
+    margin-bottom: 12px;
+    background: #9333ea33;
+    color: #d8b4fe;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.date {
+    color: #888;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.back {
+    display: block;
+    width: fit-content;
+    margin: 35px auto;
+    padding: 13px 25px;
+    background: #9333ea;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+@media(max-width: 650px) {
+    .news-list {
+        grid-template-columns: 1fr;
+    }
+
+    .title h2 {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎮 GameZone</h1>
+
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="rating.html">Рейтинг</a>
+        <a href="leaderboard.html">🏆 Лидеры</a>
+        <a href="achievements.html">🏅 Достижения</a>
+        <a href="profile.html">Профиль</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="title">
+        <h2>📰 Новости GameZone</h2>
+        <p>Новости, события и интересные факты из мира игр!</p>
+    </div>
+
+    <div class="news-list">
+
+        <article class="news-card">
+            <div class="news-image">⛏️</div>
+            <div class="news-content">
+                <span class="news-tag">Minecraft</span>
+                <h3>Мир Minecraft</h3>
+                <p>
+                    Исследуй огромные миры, строй необычные здания
+                    и придумывай собственные приключения.
+                </p>
+                <div class="date">Новость GameZone</div>
+            </div>
+        </article>
+
+        <article class="news-card">
+            <div class="news-image">🎮</div>
+            <div class="news-content">
+                <span class="news-tag">Roblox</span>
+                <h3>Творчество в Roblox</h3>
+                <p>
+                    В Roblox можно находить интересные игровые миры
+                    и создавать собственные проекты.
+                </p>
+                <div class="date">Новость GameZone</div>
+            </div>
+        </article>
+
+        <article class="news-card">
+            <div class="news-image">🚗</div>
+            <div class="news-content">
+                <span class="news-tag">GTA 5</span>
+                <h3>Большой игровой мир</h3>
+                <p>
+                    Исследуй город, знакомься с персонажами
+                    и выполняй разнообразные игровые задания.
+                </p>
+                <div class="date">Новость GameZone</div>
+            </div>
+        </article>
+
+        <article class="news-card">
+            <div class="news-image">🏝️</div>
+            <div class="news-content">
+                <span class="news-tag">Fortnite</span>
+                <h3>Мир Fortnite</h3>
+                <p>
+                    Открывай новые игровые режимы,
+                    изучай карты и пробуй разные стратегии.
+                </p>
+                <div class="date">Новость GameZone</div>
+            </div>
+        </article>
+
+    </div>
+
+    <a href="index.html" class="back">← На главную</a>
+
+</main>
+
+</body>
+</html>
+```

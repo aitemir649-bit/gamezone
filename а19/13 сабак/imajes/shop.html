@@ -1,0 +1,261 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Магазин — GameZone</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.shop-container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.balance {
+    text-align: center;
+    padding: 22px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #25255c, #153b63);
+    color: white;
+    font-size: 24px;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.product {
+    padding: 22px;
+    border-radius: 16px;
+    text-align: center;
+    background: rgba(80, 100, 160, 0.15);
+    border: 1px solid #7775;
+}
+
+.product-icon {
+    font-size: 65px;
+}
+
+.product h3 {
+    margin: 10px 0;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.product button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    background: #00cfff;
+    color: #101020;
+    font-weight: bold;
+}
+
+.product button:disabled {
+    background: #777;
+    color: white;
+    cursor: not-allowed;
+}
+
+.message {
+    min-height: 22px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎮 GameZone</h1>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="profile.html">Профиль</a>
+        <a href="achievements.html">Достижения</a>
+    </nav>
+</header>
+
+<main class="shop-container">
+
+    <h2>🛒 Магазин GameZone</h2>
+
+    <div class="balance">
+        🪙 Твой баланс: <span id="coins">0</span> монет
+    </div>
+
+    <h2>🎭 Аватары</h2>
+    <div class="shop-grid" id="avatarShop"></div>
+
+    <h2>✨ Предметы</h2>
+    <div class="shop-grid" id="itemShop"></div>
+
+    <p class="message" id="message"></p>
+
+</main>
+
+<script>
+let coins = Number(localStorage.getItem("gamezone-coins")) || 0;
+
+let shopItems = JSON.parse(
+    localStorage.getItem("gamezone-shop-items") || "[]"
+);
+
+let ownedAvatars = JSON.parse(
+    localStorage.getItem("gamezone-owned-avatars") || '["🎮"]'
+);
+
+let profile = JSON.parse(
+    localStorage.getItem("gamezone-profile") || "{}"
+);
+
+const avatars = [
+    { id: "ninja", icon: "🥷", name: "Ниндзя", price: 30 },
+    { id: "robot", icon: "🤖", name: "Робот", price: 40 },
+    { id: "dragon", icon: "🐉", name: "Дракон", price: 60 },
+    { id: "crown", icon: "👑", name: "Король", price: 80 },
+    { id: "fox", icon: "🦊", name: "Лиса", price: 50 },
+    { id: "alien", icon: "👽", name: "Пришелец", price: 70 },
+    { id: "unicorn", icon: "🦄", name: "Единорог", price: 90 },
+    { id: "ghost", icon: "👻", name: "Призрак", price: 100 }
+];
+
+const items = [
+    { id: "space", icon: "🌌", name: "Космический фон", price: 30 },
+    { id: "fire", icon: "🔥", name: "Огненный значок", price: 20 },
+    { id: "diamond", icon: "💎", name: "Алмазный значок", price: 50 },
+    { id: "crown", icon: "👑", name: "Королевский значок", price: 100 }
+];
+
+function saveData() {
+    localStorage.setItem("gamezone-coins", coins);
+
+    localStorage.setItem(
+        "gamezone-shop-items",
+        JSON.stringify(shopItems)
+    );
+
+    localStorage.setItem(
+        "gamezone-owned-avatars",
+        JSON.stringify(ownedAvatars)
+    );
+}
+
+function updateBalance() {
+    document.getElementById("coins").textContent = coins;
+}
+
+function showMessage(text) {
+    document.getElementById("message").textContent = text;
+}
+
+function renderAvatars() {
+    const container = document.getElementById("avatarShop");
+    container.innerHTML = "";
+
+    avatars.forEach(function(item) {
+        const owned = ownedAvatars.includes(item.id);
+
+        const card = document.createElement("div");
+        card.className = "product";
+
+        const icon = document.createElement("div");
+        icon.className = "product-icon";
+        icon.textContent = item.icon;
+
+        const name = document.createElement("h3");
+        name.textContent = item.name;
+
+        const price = document.createElement("p");
+        price.className = "price";
+        price.textContent = "🪙 " + item.price;
+
+        const button = document.createElement("button");
+        button.textContent = owned ? "Куплено" : "Купить";
+
+        button.disabled = owned;
+
+        button.addEventListener("click", function() {
+            if (coins < item.price) {
+                showMessage("❌ Недостаточно монет!");
+                return;
+            }
+
+            coins -= item.price;
+            ownedAvatars.push(item.id);
+
+            saveData();
+            updateBalance();
+            renderAvatars();
+
+            showMessage("🎉 Аватар " + item.name + " куплен!");
+        });
+
+        card.append(icon, name, price, button);
+        container.appendChild(card);
+    });
+}
+
+function renderItems() {
+    const container = document.getElementById("itemShop");
+    container.innerHTML = "";
+
+    items.forEach(function(item) {
+        const owned = shopItems.includes(item.id);
+
+        const card = document.createElement("div");
+        card.className = "product";
+
+        const icon = document.createElement("div");
+        icon.className = "product-icon";
+        icon.textContent = item.icon;
+
+        const name = document.createElement("h3");
+        name.textContent = item.name;
+
+        const price = document.createElement("p");
+        price.className = "price";
+        price.textContent = "🪙 " + item.price;
+
+        const button = document.createElement("button");
+        button.textContent = owned ? "Куплено" : "Купить";
+        button.disabled = owned;
+
+        button.addEventListener("click", function() {
+            if (coins < item.price) {
+                showMessage("❌ Недостаточно монет!");
+                return;
+            }
+
+            coins -= item.price;
+            shopItems.push(item.id);
+
+            saveData();
+            updateBalance();
+            renderItems();
+
+            showMessage("🎉 Покупка успешна!");
+        });
+
+        card.append(icon, name, price, button);
+        container.appendChild(card);
+    });
+}
+
+updateBalance();
+renderAvatars();
+renderItems();
+</script>
+
+</body>
+</html>
+```

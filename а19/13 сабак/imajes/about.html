@@ -1,0 +1,254 @@
+
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас — GameZone</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #10101c;
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: #19192b;
+            border-bottom: 1px solid #30304a;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #00eaff;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #00eaff;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 85px 20px;
+            background: linear-gradient(135deg, #171738, #123d50);
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 60px);
+            color: #00eaff;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #ddd;
+            font-size: 18px;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1100px;
+            padding: 45px 20px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #00eaff;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: #1c1c30;
+            border: 1px solid #343451;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .card .icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #00eaff;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #bbb;
+            line-height: 1.6;
+        }
+
+        .about-text {
+            text-align: center;
+            color: #ccc;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 25px;
+            background: #00c8ff;
+            color: #10101c;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #00f0ff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #19192b;
+            color: #999;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero {
+                padding: 55px 18px;
+            }
+
+            .container {
+                padding: 30px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎮 GameZone</div>
+
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="shop.html">Магазин</a>
+        <a href="quests.html">Задания</a>
+        <a href="profile.html">Профиль</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Добро пожаловать в GameZone!</h1>
+    <p>
+        GameZone — игровая площадка, где можно знакомиться с играми,
+        получать достижения, выполнять задания и собирать награды.
+    </p>
+
+    <a href="index.html" class="button">Начать играть 🎮</a>
+</section>
+
+<main class="container">
+
+    <h2>🌟 Что есть на GameZone?</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🎮</div>
+            <h3>Игры</h3>
+            <p>Исследуй страницы Minecraft, Roblox, GTA и Fortnite.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏆</div>
+            <h3>Достижения</h3>
+            <p>Открывай достижения и повышай свой игровой уровень.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🪙</div>
+            <h3>Монеты</h3>
+            <p>Выполняй задания и собирай игровые монеты.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🛒</div>
+            <h3>Магазин</h3>
+            <p>Покупай аватары и предметы за заработанные монеты.</p>
+        </div>
+
+    </div>
+
+    <section style="margin-top: 55px;">
+        <h2>💙 Наша цель</h2>
+
+        <p class="about-text">
+            Мы хотим создать удобное и интересное место для любителей игр.
+            Здесь каждый игрок может оформить свой профиль, собирать
+            достижения, выполнять задания и следить за своим прогрессом.
+            GameZone продолжает развиваться!
+        </p>
+    </section>
+
+    <section style="margin-top: 55px;">
+        <h2>🚀 Развивайся вместе с GameZone</h2>
+
+        <p class="about-text">
+            Заходи каждый день, выполняй задания, открывай новые награды
+            и становись легендой GameZone!
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 GameZone. Играй, развивайся и побеждай!
+</footer>
+
+</body>
+</html>
+```

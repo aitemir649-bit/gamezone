@@ -1,0 +1,314 @@
+
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задания — GameZone</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #10101c;
+            color: white;
+            min-height: 100vh;
+            padding: 25px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        h1, h2 {
+            color: #00eaff;
+            margin-bottom: 15px;
+        }
+
+        a {
+            color: #00eaff;
+            text-decoration: none;
+        }
+
+        .card {
+            background: #1c1c30;
+            border: 1px solid #343451;
+            border-radius: 15px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .balance {
+            text-align: center;
+            font-size: 23px;
+            color: #ffd700;
+        }
+
+        .daily {
+            text-align: center;
+            background: linear-gradient(135deg, #25254b, #193c50);
+        }
+
+        .big-icon {
+            font-size: 65px;
+            margin: 10px;
+        }
+
+        button {
+            background: #00c8ff;
+            color: #10101c;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 9px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #00f0ff;
+        }
+
+        button:disabled {
+            background: #555;
+            color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .quest {
+            background: #292943;
+            padding: 16px;
+            border-radius: 10px;
+            margin: 12px 0;
+        }
+
+        .quest p {
+            color: #bbb;
+            margin-top: 7px;
+        }
+
+        .reward {
+            color: #ffd700;
+            margin-top: 10px;
+        }
+
+        .completed {
+            border: 1px solid #00d68f;
+        }
+
+        .message {
+            margin-top: 12px;
+            color: #00eaff;
+        }
+
+        .links {
+            text-align: center;
+            line-height: 2.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>📜 Задания GameZone</h1>
+        <a href="index.html">← На главную</a>
+    </header>
+
+    <section class="card balance">
+        🪙 Твои монеты: <strong id="coins">0</strong>
+    </section>
+
+    <section class="card daily">
+        <div class="big-icon">🎁</div>
+        <h2>Ежедневная награда</h2>
+        <p>Заходи каждый день и получай монеты!</p>
+        <h2 class="reward">+15 монет</h2>
+        <button id="dailyButton" onclick="claimDailyReward()">
+            Получить награду
+        </button>
+        <p class="message" id="dailyMessage"></p>
+    </section>
+
+    <section class="card">
+        <h2>🎯 Ежедневные задания</h2>
+
+        <div class="quest" id="gameQuest">
+            <h3>🎮 Посети любую игру</h3>
+            <p>Открой Minecraft, Roblox, GTA или Fortnite.</p>
+            <div class="reward">Награда: +5 монет</div>
+            <button onclick="claimQuest('game')">Получить награду</button>
+        </div>
+
+        <div class="quest" id="ratingQuest">
+            <h3>⭐ Оцени игру</h3>
+            <p>Поставь оценку любой игре.</p>
+            <div class="reward">Награда: +10 монет</div>
+            <button onclick="claimQuest('rating')">Получить награду</button>
+        </div>
+
+        <div class="quest" id="profileQuest">
+            <h3>👤 Настрой профиль</h3>
+            <p>Заполни имя и статус в своём профиле.</p>
+            <div class="reward">Награда: +10 монет</div>
+            <button onclick="claimQuest('profile')">Получить награду</button>
+        </div>
+    </section>
+
+    <section class="card links">
+        <h2>🌟 Другие разделы</h2>
+        <a href="profile.html">👤 Профиль</a><br>
+        <a href="shop.html">🛒 Магазин</a><br>
+        <a href="achievements.html">🏆 Достижения</a><br>
+        <a href="leaderboard.html">🥇 Таблица лидеров</a>
+    </section>
+
+</div>
+
+<script>
+    let coins = Number(localStorage.getItem("gamezone-coins") || 0);
+
+    const today = new Date().toLocaleDateString("en-CA");
+
+    let dailyData = JSON.parse(
+        localStorage.getItem("gamezone-daily-quests") || "{}"
+    );
+
+    if (dailyData.date !== today) {
+        dailyData = {
+            date: today,
+            claimed: []
+        };
+    }
+
+    function saveData() {
+        localStorage.setItem("gamezone-coins", coins);
+        localStorage.setItem(
+            "gamezone-daily-quests",
+            JSON.stringify(dailyData)
+        );
+    }
+
+    function updateCoins() {
+        document.getElementById("coins").textContent = coins;
+    }
+
+    function claimDailyReward() {
+        if (dailyData.dailyReward) {
+            return;
+        }
+
+        coins += 15;
+        dailyData.dailyReward = true;
+
+        saveData();
+        updateCoins();
+        updateDailyButton();
+    }
+
+    function updateDailyButton() {
+        const button = document.getElementById("dailyButton");
+        const message = document.getElementById("dailyMessage");
+
+        if (dailyData.dailyReward) {
+            button.disabled = true;
+            button.textContent = "Награда получена";
+            message.textContent = "🎉 Ты уже получил сегодняшнюю награду!";
+        } else {
+            button.disabled = false;
+            button.textContent = "Получить +15 монет";
+            message.textContent = "Твоя награда уже ждёт тебя!";
+        }
+    }
+
+    function checkQuest(id) {
+        if (id === "game") {
+            const games = JSON.parse(
+                localStorage.getItem("gamezone-visited-games") || "[]"
+            );
+
+            return games.length > 0;
+        }
+
+        if (id === "rating") {
+            const games = ["minecraft", "roblox", "gta", "fortnite"];
+
+            return games.some(game => {
+                return localStorage.getItem("rating-" + game) !== null;
+            });
+        }
+
+        if (id === "profile") {
+            const profile = JSON.parse(
+                localStorage.getItem("gamezone-profile") || "{}"
+            );
+
+            return Boolean(profile.name);
+        }
+
+        return false;
+    }
+
+    function claimQuest(id) {
+        if (dailyData.claimed.includes(id)) {
+            return;
+        }
+
+        if (!checkQuest(id)) {
+            alert("Сначала выполни это задание!");
+            return;
+        }
+
+        const rewards = {
+            game: 5,
+            rating: 10,
+            profile: 10
+        };
+
+        coins += rewards[id];
+        dailyData.claimed.push(id);
+
+        saveData();
+        updateCoins();
+        renderQuests();
+    }
+
+    function renderQuests() {
+        const quests = ["game", "rating", "profile"];
+
+        quests.forEach(id => {
+            const element = document.getElementById(id + "Quest");
+            const button = element.querySelector("button");
+
+            if (dailyData.claimed.includes(id)) {
+                element.classList.add("completed");
+                button.disabled = true;
+                button.textContent = "Выполнено ✓";
+            } else {
+                element.classList.remove("completed");
+                button.disabled = false;
+                button.textContent = "Получить награду";
+            }
+        });
+    }
+
+    updateCoins();
+    updateDailyButton();
+    renderQuests();
+</script>
+
+</body>
+</html>
+```

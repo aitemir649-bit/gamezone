@@ -1,0 +1,120 @@
+/* Настройки всей страницы */
+body {
+    margin: 0;
+    background-color: #10101c;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Верхняя часть */
+header {
+    background-color: #1c1c2e;
+    padding: 20px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Логотип */
+header h1 {
+    color: #a855f7;
+}
+
+/* Ссылки */
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+/* Наведение на ссылки */
+nav a:hover {
+    color: #a855f7;
+}
+
+/* Главный экран */
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h2 {
+    font-size: 40px;
+}
+
+.hero p {
+    color: #bbbbcc;
+}
+
+/* Кнопка */
+.btn {
+    display: inline-block;
+    background-color: #a855f7;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+/* Раздел игр */
+.games {
+    padding: 40px;
+    text-align: center;
+}
+
+/* Контейнер карточек */
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Карточка */
+.card {
+    background-color: #1c1c2e;
+    border: 1px solid #393950;
+    border-radius: 12px;
+
+    width: 200px;
+    padding: 20px;
+
+    transition: 0.3s;
+}
+
+/* Эффект при наведении */
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #a855f7;
+}
+
+/* Текст карточек */
+.card p {
+    color: #bbbbcc;
+}
+
+/* Кнопки карточек */
+.card button {
+    background-color: #a855f7;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* О нас */
+.about {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+/* Подвал */
+footer {
+    background-color: #1c1c2e;
+    text-align: center;
+    padding: 20px;
+    color: #bbbbcc;
+}

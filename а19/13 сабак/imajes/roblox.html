@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox — GameZone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🎮 GameZone</h1>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="index.html#games">Игры</a>
+            <a href="index.html#about">О нас</a>
+            <a href="profile.html">👤 Профиль</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>🟥 Roblox</h2>
+        <p>Открывай новые миры и создавай собственные игры!</p>
+    </section>
+
+    <section class="about">
+
+        <img
+            src="images/roblox.jpg"
+            alt="Roblox"
+            style="width: 100%; max-width: 700px; border-radius: 15px;"
+        >
+
+        <h2>Об игре Roblox</h2>
+
+        <p>
+            Roblox — игровая онлайн-платформа, где можно играть
+            в тысячи разных игр, созданных пользователями.
+        </p>
+
+        <p>
+            Здесь можно исследовать необычные миры,
+            проходить приключения и создавать собственные проекты.
+        </p>
+
+        <a href="index.html" class="btn">← Вернуться на главную</a>
+
+    </section>
+
+    <footer>
+        <p>© 2026 GameZone. Все права защищены.</p>
+    </footer>
+
+    <script>
+        // Сохраняем посещение Roblox
+        const key = "gamezone-visited-games";
+
+        let visited = [];
+
+        try {
+            visited = JSON.parse(localStorage.getItem(key) || "[]");
+
+            if (!Array.isArray(visited)) {
+                visited = [];
+            }
+        } catch {
+            visited = [];
+        }
+
+        if (!visited.includes("roblox")) {
+            visited.push("roblox");
+        }
+
+        localStorage.setItem(key, JSON.stringify(visited));
+
+        // Проверяем все четыре игры
+        const allGames = [
+            "minecraft",
+            "roblox",
+            "gta",
+            "fortnite"
+        ];
+
+        if (allGames.every(game => visited.includes(game))) {
+            let achievements = [];
+
+            try {
+                achievements = JSON.parse(
+                    localStorage.getItem("gamezone-achievements") || "[]"
+                );
+
+                if (!Array.isArray(achievements)) {
+                    achievements = [];
+                }
+            } catch {
+                achievements = [];
+            }
+
+            if (!achievements.includes("allGames")) {
+                achievements.push("allGames");
+
+                let coins = Number(
+                    localStorage.getItem("gamezone-coins") || "0"
+                );
+
+                if (!Number.isFinite(coins) || coins < 0) {
+                    coins = 0;
+                }
+
+                localStorage.setItem(
+                    "gamezone-coins",
+                    JSON.stringify(coins + 20)
+                );
+
+                localStorage.setItem(
+                    "gamezone-achievements",
+                    JSON.stringify(achievements)
+                );
+
+                alert("🏆 Ты получил достижение «Исследователь» и 20 монет!");
+            }
+        }
+    </script>
+
+</body>
+</html>
